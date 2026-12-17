@@ -1,0 +1,22 @@
+{
+  "name": "scrobble-stats",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p . && vite build",
+    "preview": "vite preview",
+    "mock": "node mock/server.mjs 8787 80000"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "@duckdb/duckdb-wasm": "^1.33.1-dev57.0",
+    "apache-arrow": "^17.0.0",
+    "preact": "^11.3.0"
+  },
+  "private": true,
+  "type": "module"
+}
