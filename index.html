@@ -8,6 +8,32 @@
   </head>
   <body>
     <div id="app"></div>
+    <script>
+      // Show startup/runtime errors on screen instead of a blank page.
+      (function () {
+        function show(msg) {
+          var box = document.getElementById('fatal');
+          if (!box) {
+            box = document.createElement('pre');
+            box.id = 'fatal';
+            box.style.cssText = 'margin:16px;padding:12px;background:#2a1414;color:#ff8a80;border-radius:6px;white-space:pre-wrap;font:13px ui-monospace,monospace';
+            document.body.prepend(box);
+          }
+          box.textContent += (box.textContent ? '\n' : 'Something broke. Details:\n') + msg;
+        }
+        window.addEventListener('error', function (e) {
+          if (e.target && e.target !== window && (e.target.src || e.target.href)) show('Failed to load ' + (e.target.src || e.target.href));
+          else show((e.error && e.error.stack) || e.message);
+        }, true);
+        window.addEventListener('unhandledrejection', function (e) {
+          var r = e.reason;
+          show('Unhandled: ' + ((r && (r.stack || r.message)) || r));
+        });
+        setTimeout(function () {
+          if (!document.getElementById('app').children.length) show('The app did not start after 8 seconds. Try a hard refresh (Cmd+Shift+R).');
+        }, 8000);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
